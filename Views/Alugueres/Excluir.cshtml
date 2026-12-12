@@ -1,0 +1,36 @@
+@model AluguerModel
+
+@{
+    ViewData["Title"] = "Excluir aluguer";
+}
+
+<h2>Excluir aluguer de veículo</h2>
+
+<div class="alert alert-danger col-md-6">Tem a certeza de que quer excluir este aluguer?</div>
+
+<form method="post" asp-controller="Alugueres" asp-action="Excluir" class="col-md-6">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Cliente" class="form-label"></label>
+        <input asp-for="Cliente" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Vendedor" class="form-label"></label>
+        <input asp-for="Vendedor" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Veiculo" class="form-label"></label>
+        <input asp-for="Veiculo" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DataAluguer" class="form-label"></label>
+        <input asp-for="DataAluguer" class="form-control" disabled />
+    </div>
+
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>

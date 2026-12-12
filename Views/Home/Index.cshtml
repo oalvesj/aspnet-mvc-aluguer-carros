@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center">
+    <h1 class="display-4 mb-4">Alugueres de Carros</h1>
+
+    <div class="position-relative rounded-4 overflow-hidden shadow">
+        <img src="~/img/fundo.jpg" class="w-100" style="height:70vh; object-fit:cover;" alt="Carros" />
+
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center text-white"
+             style="background: rgba(0,0,0,0.45);">
+            <h2 class="fw-bold">Alugue o Carro Perfeito para a Sua Viagem!</h2>
+            <p class="lead">Oferecemos uma ampla variedade de veículos para atender às suas necessidades.</p>
+            <a class="btn btn-primary btn-lg" asp-controller="Alugueres" asp-action="Registar">
+                <i class="bi bi-calendar-plus"></i> Reserve já
+            </a>
+        </div>
+    </div>
+</div>

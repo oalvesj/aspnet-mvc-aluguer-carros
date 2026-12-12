@@ -1,0 +1,43 @@
+@model AluguerModel
+
+@{
+    ViewData["Title"] = "Editar aluguer";
+}
+
+<h2>Editar aluguer</h2>
+
+<form asp-action="Edit" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Cliente" class="form-label"></label>
+        <input asp-for="Cliente" class="form-control" />
+        <span asp-validation-for="Cliente" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Vendedor" class="form-label"></label>
+        <input asp-for="Vendedor" class="form-control" />
+        <span asp-validation-for="Vendedor" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Veiculo" class="form-label"></label>
+        <input asp-for="Veiculo" class="form-control" />
+        <span asp-validation-for="Veiculo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DataAluguer" class="form-label"></label>
+        <input asp-for="DataAluguer" class="form-control" />
+        <span asp-validation-for="DataAluguer" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar alterações</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

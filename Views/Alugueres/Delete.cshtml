@@ -1,0 +1,32 @@
+@model AluguerModel
+
+@{
+    ViewData["Title"] = "Apagar aluguer";
+}
+
+<h2>Apagar aluguer</h2>
+
+<div class="alert alert-warning">Tem a certeza de que quer apagar este aluguer?</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Id</dt>
+    <dd class="col-sm-9">@Model.Id</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Cliente)</dt>
+    <dd class="col-sm-9">@Model.Cliente</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Vendedor)</dt>
+    <dd class="col-sm-9">@Model.Vendedor</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Veiculo)</dt>
+    <dd class="col-sm-9">@Model.Veiculo</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DataAluguer)</dt>
+    <dd class="col-sm-9">@Model.DataAluguer.ToString("dd/MM/yyyy")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Apagar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
