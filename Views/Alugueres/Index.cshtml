@@ -17,6 +17,12 @@
             <i class="bi bi-check-circle-fill"></i> @TempData["Mensagem"]
         </div>
     }
+    else if (TempData["TipoMensagem"]?.ToString() == "danger")
+    {
+        <div class="alert alert-danger text-light" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i> @TempData["Mensagem"]
+        </div>
+    }
 }
 
 @if (!Model.Any())

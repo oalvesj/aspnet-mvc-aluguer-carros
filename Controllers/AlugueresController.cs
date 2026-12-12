@@ -30,6 +30,7 @@ public class AlugueresController : Controller
 
     // POST: /Alugueres/Cadastrar
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Cadastrar(AluguerModel aluguer)
     {
         if (ModelState.IsValid)
@@ -42,6 +43,9 @@ public class AlugueresController : Controller
 
             return RedirectToAction("Index");
         }
+
+        TempData["Mensagem"] = "Erro ao cadastrar aluguer de veículo.";
+        TempData["TipoMensagem"] = "danger";
 
         return View(aluguer);
     }
@@ -67,6 +71,7 @@ public class AlugueresController : Controller
 
     // POST: /Alugueres/Editar
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Editar(AluguerModel aluguer)
     {
         if (ModelState.IsValid)
@@ -79,6 +84,9 @@ public class AlugueresController : Controller
 
             return RedirectToAction("Index");
         }
+
+        TempData["Mensagem"] = "Erro ao editar aluguer de veículo.";
+        TempData["TipoMensagem"] = "danger";
 
         return View(aluguer);
     }
@@ -104,11 +112,15 @@ public class AlugueresController : Controller
 
     // POST: /Alugueres/Excluir
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public IActionResult Excluir(AluguerModel aluguer)
     {
         if (aluguer == null || aluguer.Id == 0)
         {
-            return NotFound();
+            TempData["Mensagem"] = "Erro ao excluir aluguer de veículo.";
+            TempData["TipoMensagem"] = "danger";
+
+            return RedirectToAction("Index");
         }
 
         _context.Alugueres.Remove(aluguer);
