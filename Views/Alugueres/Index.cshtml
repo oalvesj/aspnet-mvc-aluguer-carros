@@ -9,6 +9,16 @@
     <a asp-action="Registar" class="btn btn-primary">+ Registar aluguer</a>
 </div>
 
+@if (TempData["Mensagem"] != null)
+{
+    if (TempData["TipoMensagem"]?.ToString() == "success")
+    {
+        <div class="alert alert-success text-light" role="alert">
+            <i class="bi bi-check-circle-fill"></i> @TempData["Mensagem"]
+        </div>
+    }
+}
+
 @if (!Model.Any())
 {
     <div class="alert alert-info">Ainda não existem alugueres registados.</div>
@@ -39,8 +49,8 @@ else
                                 <td>@a.Veiculo</td>
                                 <td>@a.DataAluguer.ToString("dd/MM/yyyy")</td>
                                 <td class="text-center text-nowrap">
-                                <a asp-controller="Alugueres" asp-action="Editar" asp-route-id="@a.Id" class="btn btn-sm btn-primary">Editar</a>
-                                <a asp-controller="Alugueres" asp-action="Excluir" asp-route-id="@a.Id" class="btn btn-sm btn-danger">Excluir</a>
+                                    <a asp-controller="Alugueres" asp-action="Editar" asp-route-id="@a.Id" class="btn btn-sm btn-warning">Editar</a>
+                                    <a asp-controller="Alugueres" asp-action="Excluir" asp-route-id="@a.Id" class="btn btn-sm btn-danger">Excluir</a>
                                 </td>
                             </tr>
                         }
