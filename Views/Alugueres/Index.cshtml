@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Alugueres";
+    string? pesquisa = ViewBag.Pesquisa;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -25,9 +26,31 @@
     }
 }
 
+<!--Form de pesquisa-->
+<div class="d-flex justify-content-end align-items-center mb-4 bg-dark p-3 rounded">
+    <form class="d-flex w-100" style="max-width: 400px;" asp-controller="Alugueres" asp-action="Index" method="get">
+        <input class="form-control me-2 bg-secondary text-white border-0"
+               type="search"
+               name="pesquisa"
+               value="@pesquisa"
+               placeholder="Pesquisar por cliente, vendedor ou veículo...">
+
+        <button class="btn btn-success px-4" type="submit">
+            <i class="bi bi-search"></i>
+        </button>
+    </form>
+</div>
+
 @if (!Model.Any())
 {
-    <div class="alert alert-info">Ainda não existem alugueres registados.</div>
+    if (!string.IsNullOrWhiteSpace(pesquisa))
+    {
+        <div class="alert alert-info">Nenhum aluguer encontrado para "@pesquisa".</div>
+    }
+    else
+    {
+        <div class="alert alert-info">Ainda não existem alugueres registados.</div>
+    }
 }
 else
 {
@@ -65,7 +88,53 @@ else
             </div>
         </div>
         <div class="card-footer text-muted">
-            Total de alugueres: @Model.Count()
+            Total de alugueres: @ViewBag.TotalRegistos
         </div>
     </div>
+
+    <!--Paginação-->
+    @if (ViewBag.TotalPaginas > 1)
+    {
+        <nav aria-label="Paginação dos alugueres">
+            <ul class="pagination justify-content-center mt-4">
+
+                @if (ViewBag.PaginaAtual > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pagina="@(ViewBag.PaginaAtual - 1)"
+                           asp-route-pesquisa="@ViewBag.Pesquisa">
+                            Anterior
+                        </a>
+                    </li>
+                }
+
+                @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                {
+                    <li class="page-item @(i == ViewBag.PaginaAtual ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pagina="@i"
+                           asp-route-pesquisa="@ViewBag.Pesquisa">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                @if (ViewBag.PaginaAtual < ViewBag.TotalPaginas)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pagina="@(ViewBag.PaginaAtual + 1)"
+                           asp-route-pesquisa="@ViewBag.Pesquisa">
+                            Próxima
+                        </a>
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    }
 }

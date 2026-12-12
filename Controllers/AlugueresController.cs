@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Osni_CRUD.Data;
@@ -5,6 +6,7 @@ using Osni_CRUD.Models;
 
 namespace Osni_CRUD.Controllers;
 
+[Authorize]
 public class AlugueresController : Controller
 {
     private readonly ApplicationDbContext _context;
@@ -14,10 +16,46 @@ public class AlugueresController : Controller
         _context = context;
     }
 
-    // GET: /Alugueres
-    public IActionResult Index()
+    // GET: /Alugueres?pesquisa=texto&pagina=2
+    public IActionResult Index(string pesquisa, int pagina = 1)
     {
-        var alugueres = _context.Alugueres.ToList();
+        int itensPorPagina = 5;
+
+        var query = _context.Alugueres.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(pesquisa))
+        {
+            string filtro = $"%{pesquisa.Trim()}%";
+
+            query = query.Where(a => EF.Functions.Like(a.Cliente, filtro) ||
+                                     EF.Functions.Like(a.Vendedor, filtro) ||
+                                     EF.Functions.Like(a.Veiculo, filtro));
+        }
+
+        int totalRegistos = query.Count();
+        int totalPaginas = (int)Math.Ceiling((double)totalRegistos / itensPorPagina);
+
+        if (pagina < 1)
+        {
+            pagina = 1;
+        }
+
+        if (totalPaginas > 0 && pagina > totalPaginas)
+        {
+            pagina = totalPaginas;
+        }
+
+        var alugueres = query
+            .OrderBy(a => a.Id)
+            .Skip((pagina - 1) * itensPorPagina)
+            .Take(itensPorPagina)
+            .ToList();
+
+        ViewBag.PaginaAtual = pagina;
+        ViewBag.TotalPaginas = totalPaginas;
+        ViewBag.TotalRegistos = totalRegistos;
+        ViewBag.Pesquisa = pesquisa;
+
         return View(alugueres);
     }
 

@@ -13,7 +13,7 @@
             <a class="navbar-brand" asp-controller="Home" asp-action="Index">
                 <i class="bi bi-car-front-fill"></i> Aluguer de Carros
             </a>
-            <ul class="navbar-nav">
+            <ul class="navbar-nav align-items-center">
                 <li class="nav-item">
                     <a class="nav-link" asp-controller="Home" asp-action="Index">
                         <i class="bi bi-house-door-fill"></i> Home
@@ -29,6 +29,35 @@
                         <i class="bi bi-plus-circle-fill"></i> Registar aluguer
                     </a>
                 </li>
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    <li class="nav-item">
+                        <span class="navbar-text text-light ms-3 me-2">
+                            <i class="bi bi-person-circle"></i> Olá, @User.Identity.Name
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form asp-controller="Login" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-link nav-link text-light">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                }
+                else
+                {
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Login" asp-action="Index">
+                            <i class="bi bi-box-arrow-in-right"></i> Entrar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Login" asp-action="Registrar">
+                            <i class="bi bi-person-plus"></i> Registar
+                        </a>
+                    </li>
+                }
             </ul>
         </div>
     </nav>
@@ -37,8 +66,8 @@
         @RenderBody()
     </main>
 
-    <footer class="bg-dark text-light py-3 mt-4">
-        <div class="container">
+    <footer class="border-top bg-dark mt-auto">
+        <div class="container text-center text-light py-3">
             &copy; 2026 - Aluguer de Carros - Osni
         </div>
     </footer>
